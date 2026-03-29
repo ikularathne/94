@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AMCC 94 Group - Official Old Student Association Portal of Balangoda Ananda Maithreya Central College 1994 Group">
+    <title>AMCC 94 Group | Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="hero">
+        <div class="hero-content">
+            <div class="brand-info">
+                <h1>AMCC 94 Group</h1>
+                <p>Balangoda Ananda Maithreya Central College</p>
+                <p>1994 Alumni Association Portal</p>
+            </div>
+
+            <div class="glass-card">
+                <div class="card-header">
+                    <h2>Welcome Back</h2>
+                    <p>Login to access your membership portal</p>
+                </div>
+
+                <form id="loginForm" action="dashboard.html" method="GET">
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address / Member ID</label>
+                        <input type="text" id="email" class="form-input" placeholder="e.g. member@amcc94.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.85rem; color: #cbd5e1;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" style="color: #93c5fd; text-decoration: underline;">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                    
+                    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #cbd5e1;">
+                        Don't have an account? <a href="#" style="color: white; font-weight: 500;">Register here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

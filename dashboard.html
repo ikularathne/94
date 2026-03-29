@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard for AMCC 94 Group - Manage Membership">
+    <title>Dashboard | AMCC 94 Group</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">AMCC 94</div>
+                <div style="font-size: 0.8rem; color: #94a3b8; font-weight: 500;">Alumni Portal</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item active">Dashboard</li>
+                <li class="nav-item">My Profile</li>
+                <li class="nav-item">Directory</li>
+                <li class="nav-item">Events</li>
+                <li class="nav-item" style="color: #ef4444; margin-top: auto;" onclick="window.location.href='index.html'">Sign Out</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Layout -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <div class="topbar">
+                <div>
+                    <h2 style="font-size: 1.5rem; color: var(--text-dark);">Membership Dashboard</h2>
+                    <p style="color: #6b7280; font-size: 0.9rem;">Welcome back, Member!</p>
+                </div>
+                
+                <div class="user-profile">
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; font-size: 0.95rem;">Ananda Kumara</div>
+                        <div style="font-size: 0.8rem; color: #6b7280;">ID: AMCC-94-1024</div>
+                    </div>
+                    <div class="avatar">AK</div>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid Data -->
+            <div class="dashboard-grid">
+                <!-- Status Widget -->
+                <div class="widget-card">
+                    <div class="widget-title">Membership Status</div>
+                    <div class="widget-value" style="color: var(--success); display: flex; align-items: center; justify-content: space-between;">
+                        <span>Active</span>
+                        <span class="badge badge-success" style="font-size: 0.85rem;">Valid till Dec 2026</span>
+                    </div>
+                </div>
+
+                <!-- Dues Widget -->
+                <div class="widget-card">
+                    <div class="widget-title">Outstanding Dues</div>
+                    <div class="widget-value" style="color: var(--error); display: flex; align-items: center; justify-content: space-between;">
+                        <span>LKR 5,000</span>
+                        <button class="btn btn-primary" style="padding: 0.5rem 1rem; width: auto; font-size: 0.85rem;" id="payNowBtn">Pay Now</button>
+                    </div>
+                </div>
+
+                <!-- Event Widget -->
+                <div class="widget-card">
+                    <div class="widget-title">Next Major Event</div>
+                    <div class="widget-value" style="font-size: 1.5rem;">
+                        Annual Get-together
+                    </div>
+                    <p style="font-size: 0.9rem; color: #6b7280; margin-top: 0.5rem;">March 15, 2027 • Colombo</p>
+                </div>
+            </div>
+
+            <!-- Recent Payments Table -->
+            <div style="margin-top: 3rem;">
+                <h3 style="margin-bottom: 1rem; color: #374151;">Payment History</h3>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentHistoryBody">
+                            <tr>
+                                <td style="font-family: monospace;">TRX-94821</td>
+                                <td>Jan 12, 2026</td>
+                                <td>Annual Subscription 2026</td>
+                                <td>LKR 5,000</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td style="font-family: monospace;">TRX-82734</td>
+                                <td>Jan 10, 2025</td>
+                                <td>Annual Subscription 2025</td>
+                                <td>LKR 5,000</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td style="font-family: monospace;">TRX-71642</td>
+                                <td>Dec 28, 2023</td>
+                                <td>School Development Donation</td>
+                                <td>LKR 10,000</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Enhanced Payment Modal Checkout -->
+    <div class="modal-overlay" id="paymentModalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Secure Checkout</h3>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <div>
+                <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #e2e8f0;">
+                    <p style="font-size: 0.9rem; color: #64748b;">Payment For</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+                        <span style="font-weight: 600; color: #1e293b;">Annual Membership Subscription</span>
+                        <span style="font-weight: 700; font-size: 1.25rem; color: var(--primary-color);">LKR 5,000</span>
+                    </div>
+                </div>
+
+                <form id="paymentForm">
+                    <div class="payment-input-group">
+                        <label>Name on Card</label>
+                        <input type="text" placeholder="Janaka Perera" required>
+                    </div>
+                    
+                    <div class="payment-input-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+
+                    <div class="flex-row">
+                        <div class="payment-input-group flex-1">
+                            <label>Expiry (MM/YY)</label>
+                            <input type="text" placeholder="12/26" maxlength="5" required>
+                        </div>
+                        <div class="payment-input-group flex-1">
+                            <label>CVC</label>
+                            <input type="text" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" id="processPaymentBtn">
+                            Pay LKR 5,000 securely
+                        </button>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: #94a3b8; display: flex; justify-content: center; align-items: center; gap: 0.5rem;">
+                        🔒 SSL Secured Transaction
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
